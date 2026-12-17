@@ -2,7 +2,7 @@
 Contributors: bdthemes, selimmw, maudud, abutalib, arafatakashakku, shamim496
 Donate link: http://bdthemes.com/
 Tags: elementor copy paste, cross domain, page duplicator, elementor addon, website builder
-Stable tag: 1.5.14
+Stable tag: 1.5.15
 Requires PHP: 7.4.0
 Requires at least: 6.0
 Tested up to: 7.1
@@ -197,6 +197,12 @@ First, ensure both sites have Live Copy Paste activated and you're using a compa
 5. Advanced section controls for specific magic button targeting
 
 == Changelog ==
+
+= 1.5.15 [17th December 2026] =
+
+* Fixed: Magic Copy could return the content of a password-protected page to visitors who had not entered its password (Thanks to Devin McLaughlin)
+* Fixed: Magic Copy requests now accept only the top-level sections and containers the page offers Magic Copy on, and with "Only for Specific Section" on, only those with Magic Copy enabled
+* Updated: Security improved
 
 = 1.5.14 [29th November 2026] =
 

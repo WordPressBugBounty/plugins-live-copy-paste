@@ -123,7 +123,34 @@ if (! class_exists('LiveCopyPasteMagicBtn')) {
 				return true;
 			}
 
-			return is_post_publicly_viewable($post_id);
+			// Same rule as the page itself: a password-protected post stays
+			// locked until the visitor has entered its password.
+			return is_post_publicly_viewable($post_id) && !post_password_required($post_id);
+		}
+
+		/**
+		 * Whether the Magic Copy button is offered on this top-level element.
+		 *
+		 * Mirrors what the front-end script offers, so a request cannot reach
+		 * more than the buttons on the page do: only sections and containers at
+		 * the top of the page, and with "Only for Specific Section" on, only
+		 * those that have Magic Copy switched on.
+		 */
+		private function is_magic_copy_element($elements, $element_id) {
+			foreach ($elements as $element) {
+				if (!is_array($element) || !isset($element['id']) || $element_id !== $element['id']) {
+					continue;
+				}
+
+				if (1 == get_option('lcp_enable_magic_copy_btn_specific_section')) {
+					return isset($element['settings']['live_copy_paste_magic_btn_switcher'])
+						&& 'yes' === $element['settings']['live_copy_paste_magic_btn_switcher'];
+				}
+
+				return true;
+			}
+
+			return false;
 		}
 
 		protected function get_bdt_lcp_data_settings($post_id, $widget_id) {
@@ -141,6 +168,11 @@ if (! class_exists('LiveCopyPasteMagicBtn')) {
 
 			if (! $metaData) {
 				$errors->add('msg', esc_html__('Page page is not under elementor.', 'live-copy-paste'));
+				return $errors;
+			}
+
+			if (! $this->is_magic_copy_element($metaData, $widget_id)) {
+				$errors->add('msg', esc_html__('Sorry, you are not allowed to access this content.', 'live-copy-paste'));
 				return $errors;
 			}
 
